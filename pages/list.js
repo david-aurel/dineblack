@@ -1,6 +1,5 @@
-import { useContext, useState } from 'react'
-import Promise from 'promise-polyfill'
-import fetch from 'isomorphic-unfetch'
+import LoadingSpinner from '../components/LoadingSpinner'
+import React, { useContext, useState } from 'react'
 
 import { LanguageContext } from '../components/LanguageSelector'
 import Head from '../components/Head'

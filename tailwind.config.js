@@ -1,6 +1,9 @@
 module.exports = {
+  content: ['./pages/**/*.js', './components/**/*.js'],
   theme: {
     colors: {
+      current: 'currentColor',
+      transparent: 'transparent',
       // https://www.happyhues.co/palettes/17
       // sand: '#f3d2c1',
       // 'sand-light': '#fef6e4', // elements background
@@ -38,32 +41,6 @@ module.exports = {
         '128': '32rem',
       },
     },
-    customForms: theme => ({
-      default: {
-        'checkbox, input, multiselect, radio, select, textarea': {
-          backgroundColor: theme('color.sand-light'),
-          borderColor: theme('colors.navy'),
-          borderRadius: theme('borderRadius.none'),
-          borderWidth: theme('borderWidth.2'),
-          '&:focus': {
-            borderColor: theme('colors.navy'),
-            boxShadow: theme('boxShadow.outline'),
-          },
-        },
-        'checkbox, radio': {
-          '&:checked': {
-            backgroundColor: theme('colors.navy'),
-          },
-        },
-        'input, multiselect, select, textarea': {
-          width: theme('width.full'),
-        },
-      },
-    }),
   },
-  variants: {
-    margin: ['responsive', 'last'],
-    textColor: ['responsive', 'hover', 'focus', 'group-hover'],
-  },
-  plugins: [require('@tailwindcss/custom-forms')],
+  plugins: [require('@tailwindcss/forms')({ strategy: 'class' })],
 }

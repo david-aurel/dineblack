@@ -1,27 +1,10 @@
-import GhostContentAPI from "@tryghost/content-api";
-
-const api = new GhostContentAPI({
-  url: 'http://localhost:2368',
-  key: '7abfbe1091c46c6c2a4087c6a2',
-  version: "v3"
-});
-
 export async function getPosts() {
-  return await api.posts
-    .browse({
-      limit: "all"
-    })
-    .catch(err => {
-      console.error(err);
-    });
-}
-
-export async function getPostBySlug(slug) {
-  return await api.posts
-    .read({
-      slug
-    })
-    .catch(err => {
-      console.error(err);
-    });
+  const key = process.env.GHOST_CONTENT_API_KEY
+  if (!key) return []
+  const url = new URL('/ghost/api/v3/content/posts/', process.env.GHOST_URL || 'http://localhost:2368')
+  url.searchParams.set('key', key)
+  url.searchParams.set('limit', 'all')
+  const response = await fetch(url)
+  if (!response.ok) throw new Error('Unable to load posts')
+  return (await response.json()).posts
 }

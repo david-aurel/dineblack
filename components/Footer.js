@@ -33,21 +33,13 @@ export default () => {
           </p>
 
           <span>
-            <Link href="/privacypolicy">
-            <a
-            className="mt-4 underline"
-            >
+            <Link href="/privacypolicy" className="mt-4 underline">
             {content.privacy}
-            </a>
             </Link>
           </span>
           <span>
-            <Link href="/termsandconditions">
-            <a
-            className="mt-4 underline ml-6"
-            >
+            <Link href="/termsandconditions" className="mt-4 underline ml-6">
             {content.terms}
-            </a>
             </Link>
           </span>
           <span>
@@ -75,9 +67,7 @@ export default () => {
 }
 
 const NavLink = ({ href, label }) => (
-  <Link href={href}>
-    <a className="font-medium mx-3">{label}</a>
-  </Link>
+  <Link href={href} className="font-medium mx-3">{label}</Link>
 )
 
 const pageContent = {

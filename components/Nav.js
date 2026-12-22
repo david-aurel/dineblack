@@ -39,8 +39,7 @@ export default () => {
     <nav className="px-3 py-6">
       <div className="max-w-6xl flex items-center mx-auto">
         <div className="flex-auto flex items-center -mx-3">
-          <Link href="/">
-            <a className="inline-flex items-center mx-3 sm:mr-6">
+          <Link href="/" className="inline-flex items-center mx-3 sm:mr-6">
               <span
                 role="img"
                 aria-label="Bear"
@@ -56,8 +55,7 @@ export default () => {
               <h2 className="hidden sm:inline-block text-2xl">
                 The Diaspora Eats
               </h2>
-            </a>
-          </Link>
+            </Link>
           <Dropdown language={language} />
           {breakpoint.sm && (
             <NavLink href="/about" label={content.about[language]} />
@@ -75,9 +73,7 @@ export default () => {
 }
 
 const NavLink = ({ href, label }) => (
-  <Link href={href}>
-    <a className="font-medium mx-3">{label}</a>
-  </Link>
+  <Link href={href} className="font-medium mx-3">{label}</Link>
 )
 
 const Dropdown = ({ language }) => {
@@ -112,24 +108,20 @@ const Dropdown = ({ language }) => {
                 className="absolute left-0 top-0 z-20 w-48 bg-sand-light border border-sand"
               >
                 <li className="w-full">
-                  <Link href="/map">
-                    <a className="group flex font-medium px-3 py-2 my-2">
+                  <Link href="/map" className="group flex font-medium px-3 py-2 my-2">
                       {content.restaurants[language].map}
                       <span className="flex-auto text-right text-sand-light group-hover:text-navy-light transition-color duration-150 ease-in-out">
                         ⟶
                       </span>
-                    </a>
-                  </Link>
+                    </Link>
                 </li>
                 <li className="w-full">
-                  <Link href="/list">
-                    <a className="group flex font-medium px-3 py-2 my-2">
+                  <Link href="/list" className="group flex font-medium px-3 py-2 my-2">
                       {content.restaurants[language].list}
                       <span className="flex-auto text-right text-sand-light group-hover:text-navy-light transition-color duration-150 ease-in-out">
                         ⟶
                       </span>
-                    </a>
-                  </Link>
+                    </Link>
                 </li>
               </motion.ul>
             )}

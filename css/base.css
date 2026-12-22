@@ -1,5 +1,5 @@
 @import url('https://rsms.me/inter/inter.css');
-@import url('/modernist/modernist.css');
+@import url('../public/modernist/modernist.css');
 
 /* purgecss start ignore */
 
@@ -8,7 +8,8 @@
 /* Boilerplate */
 
 html {
-  @apply antialiased font-inter leading-tight text-navy smooth-scroll;
+  @apply antialiased font-inter leading-tight text-navy;
+  scroll-behavior: smooth;
   font-feature-settings: 'liga' 1;
 }
 @supports (font-variation-settings: normal) {
